@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微醺與抒情 | 冰球樂團 & dior大穎 音樂收藏館</title>
+  <style>
+    :root {
+      --bg-dark: #0e0b14;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --bg-card-hover: rgba(255, 255, 255, 0.09);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-main: #f5f2f9;
+      --text-muted: #b3a8c2;
+      --accent-icy: #ff5ea8;      /* 冰球樂團：復古霓虹粉 */
+      --accent-dior: #f5a65b;     /* dior大穎：暖色琥珀橘 */
+      --accent-glow: rgba(255, 94, 168, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 94, 168, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 166, 91, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(124, 77, 255, 0.12), transparent 45%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-dior);
+      border: 1px solid rgba(245, 166, 91, 0.4);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      background: rgba(245, 166, 91, 0.08);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ff7eb8, #ffd1dc, #f7b875);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-icy), #ff8a65);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.55rem 1rem 0.55rem 2.3rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-icy);
+    }
+
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.85;
+    }
+
+    .card.icy::before {
+      background: linear-gradient(90deg, var(--accent-icy), #b388ff);
+    }
+
+    .card.dior::before {
+      background: linear-gradient(90deg, var(--accent-dior), #ffd180);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .artist-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .artist-tag.icy {
+      background: rgba(255, 94, 168, 0.16);
+      color: #ff8ec2;
+      border: 1px solid rgba(255, 94, 168, 0.35);
+    }
+
+    .artist-tag.dior {
+      background: rgba(245, 166, 91, 0.16);
+      color: #ffc182;
+      border: 1px solid rgba(245, 166, 91, 0.35);
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      line-height: 1;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    .fav-btn.saved {
+      opacity: 1;
+    }
+
+    .song-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #fff;
+    }
+
+    .song-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .song-desc {
+      font-size: 0.9rem;
+      color: #ddd6e8;
+      margin-bottom: 1rem;
+    }
+
+    .lyric-snippet {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-left: 2px solid rgba(255, 255, 255, 0.25);
+      padding-left: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn-yt {
+      background: rgba(255, 0, 51, 0.16);
+      color: #ff7a8a;
+      border: 1px solid rgba(255, 0, 51, 0.35);
+    }
+
+    .btn-yt:hover {
+      background: #e6002b;
+      color: #fff;
+      border-color: #e6002b;
+    }
+
+    .btn-lyrics {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-lyrics:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      border: 1px dashed var(--border-subtle);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Vinyl &amp; Mood Collection</div>
+      <h1>微醺與抒情 | 音樂收藏館</h1>
+      <p>精選「冰球樂團 icyball」的復古浪漫律動與「dior大穎」的細膩抒情嗓音，支援分類篩選、即時搜尋與本機愛心收藏。</p>
+    </header>
+
+    <section class="controls">
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">全部歌曲</button>
+        <button class="filter-btn" data-filter="icy">冰球樂團 icyball</button>
+        <button class="filter-btn" data-filter="dior">dior大穎</button>
+        <button class="filter-btn" data-filter="fav">我的收藏 ❤️ (<span id="favCount">0</span>)</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜尋歌名、歌手或關鍵字..." />
+      </div>
+    </section>
+
+    <main class="grid" id="songGrid"></main>
+
+    <footer>
+      本頁面僅提供歌曲簡介、意境短句與外部搜尋連結，完整版權歸原創音樂人及唱片公司所有。
+    </footer>
+  </div>
+
+  <script>
+    const songs = [
+      {
+        id: "icy-1",
+        artistKey: "icy",
+        artist: "冰球樂團 icyball",
+        title: "醉後喜歡我",
+        meta: "復古放克 · 微醺派對",
+        desc: "節奏輕快帶有微醺曖昧感的招牌代表作，將派對裡心動又試探的氛圍描寫得恰到好處。",
+        snippet: "在燈光搖晃的夜晚，借一點微醺的勇氣靠近彼此。"
+      },
+      {
+        id: "icy-2",
+        artistKey: "icy",
+        artist: "冰球樂團 icyball",
+        title: "小可愛",
+        meta: "流行復古 · 甜蜜告白",
+        desc: "充滿戲劇張力與俏皮旋律的戀愛小品，聽起來輕鬆又帶點無厘頭的浪漫。",
+        snippet: "不需華麗辭藻，只想用最直接的節奏呼喚你。"
+      },
+      {
+        id: "icy-3",
+        artistKey: "icy",
+        artist: "冰球樂團 icyball",
+        title: "搖啊搖",
+        meta: "都會律動 · 放鬆必聽",
+        desc: "迷人的合成器音色搭配慵懶節拍，非常適合深夜開車或下班放空時單曲循環。",
+        snippet: "跟著旋律輕輕搖擺，把一整天的煩惱留在背後。"
+      },
+      {
+        id: "icy-4",
+        artistKey: "icy",
+        artist: "冰球樂團 icyball",
+        title: "能不能和我留在台北（陪我幾天）",
+        meta: "浪漫抒情 · 城市情歌",
+        desc: "描繪在城市中短暫相聚與離別的不捨，溫柔又帶點酸甜的畫面感。",
+        snippet: "如果時間能停在這座城市的雨夜，再多留幾天也好。"
+      },
+      {
+        id: "dior-1",
+        artistKey: "dior",
+        artist: "dior大穎",
+        title: "如果那通電話有接通",
+        meta: "抒情代表作 · 遺憾療癒",
+        desc: "極具感染力的溫柔嗓音，唱出錯過與未竟的告別，觸動無數聽眾內心最柔軟的角落。",
+        snippet: "那些沒來得及說出口的話，最後都化成了心底的回音。"
+      },
+      {
+        id: "dior-2",
+        artistKey: "dior",
+        artist: "dior大穎",
+        title: "在加納共和國離婚",
+        meta: "話題熱曲 · 深刻情感",
+        desc: "以獨特的故事視角探討感情的盡頭與祝福，情感層次豐富且後勁十足。",
+        snippet: "學著在故事的最後，用溫柔的方式好好道別。"
+      },
+      {
+        id: "dior-3",
+        artistKey: "dior",
+        artist: "dior大穎",
+        title: "有天會再相見",
+        meta: "溫暖抒情 · 希望陪伴",
+        desc: "細膩柔和的鋼琴與人聲交織，帶給正處於低谷或想念某個人的人一份安靜的力量。",
+        snippet: "雖然現在各奔東西，仍相信未來會在某個轉角重逢。"
+      },
+      {
+        id: "dior-4",
+        artistKey: "dior",
+        artist: "dior大穎",
+        title: "愛自己更深刻",
+        meta: "成長抒情 · 自我擁抱",
+        desc: "唱出經歷過感情起伏後，學會把溫柔留給自己、重新找回力量的過程。",
+        snippet: "把曾經給出去的愛收回一點，好好擁抱現在的自己。"
+      }
+    ];
+
+    const STORAGE_KEY = "music_favs_icy_dior_v1";
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    const songGrid = document.getElementById("songGrid");
+    const favCountEl = document.getElementById("favCount");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      favCountEl.textContent = favorites.length;
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+      } else {
+        favorites.push(id);
+      }
+      saveFavorites();
+      renderSongs();
+    }
+
+    function renderSongs() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = songs.filter(song => {
+        const matchFilter =
+          currentFilter === "all" ||
+          (currentFilter === "fav" && favorites.includes(song.id)) ||
+          song.artistKey === currentFilter;
+
+        const matchSearch =
+          !q ||
+          song.title.toLowerCase().includes(q) ||
+          song.artist.toLowerCase().includes(q) ||
+          song.desc.toLowerCase().includes(q) ||
+          song.meta.toLowerCase().includes(q);
+
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        songGrid.innerHTML = `<div class="empty-state">找不到符合條件的歌曲，試試看其他關鍵字或分類吧。</div>`;
+        return;
+      }
+
+      songGrid.innerHTML = filtered.map(song => {
+        const isFav = favorites.includes(song.id);
+        const ytQuery = encodeURIComponent(`${song.artist} ${song.title}`);
+        const lyricsQuery = encodeURIComponent(`${song.artist} ${song.title} 歌詞`);
+
+        return `
+          <article class="card ${song.artistKey}">
+            <div>
+              <div class="card-top">
+                <span class="artist-tag ${song.artistKey}">${song.artist}</span>
+                <button class="fav-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite('${song.id}')" title="${isFav ? "取消收藏" : "加入收藏"}">
+                  ${isFav ? "❤️" : "🤍"}
+                </button>
+              </div>
+              <h2 class="song-title">${song.title}</h2>
+              <div class="song-meta">${song.meta}</div>
+              <p class="song-desc">${song.desc}</p>
+              <div class="lyric-snippet">「${song.snippet}」</div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener noreferrer">
+                ▶ YouTube 聆聽
+              </a>
+              <a class="btn btn-lyrics" href="https://www.google.com/search?q=${lyricsQuery}" target="_blank" rel="noopener noreferrer">
+                📝 搜尋完整歌詞
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderSongs();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderSongs();
+    });
+
+    saveFavorites();
+    renderSongs();
+  </script>
+</body>
+</html>
